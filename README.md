@@ -7,6 +7,7 @@ Site estático em HTML, CSS e JavaScript puros, sem build. Abrir `index.html` no
 - `dev.html`, `automacao.html`, `conteudo.html` — páginas das secções
 - `contacto.html`, `privacidade.html`, `termos.html`
 - `styles.css`, `script.js`
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` — site instalável como app (PWA)
 
 ## Por definir antes do lançamento
 - Domínio e email oficial (o formulário usa `geral@zordickdigital.pt` como placeholder)

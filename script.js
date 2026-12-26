@@ -19,3 +19,5 @@ const subject=encodeURIComponent("Pedido de orçamento — "+d.get("seccao"));
 const body=encodeURIComponent("Nome: "+d.get("nome")+"\nEmail: "+d.get("email")+"\nSecção: "+d.get("seccao")+"\n\n"+d.get("mensagem"));
 // TODO: substituir pelo email oficial quando o domínio estiver registado.
 location.href="mailto:geral@zordickdigital.pt?subject="+subject+"&body="+body;});}
+
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
