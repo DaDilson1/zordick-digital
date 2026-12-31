@@ -8,7 +8,7 @@ $("#btnBack").hidden=step===1;$("#btnNext").hidden=step===total;$("#btnSend").hi
 $("#wizardError").hidden=true;if(step===total)renderSummary();window.scrollTo({top:0,behavior:"smooth"});}
 function error(msg){const e=$("#wizardError");e.textContent=msg;e.hidden=false;}
 $$(".choice").forEach(b=>b.addEventListener("click",()=>{state[b.dataset.field]=b.dataset.value;
-$$(`.choice[data-field="${b.dataset.field}"]`).forEach(x=>x.classList.toggle("selected",x===b));step++;show();}));
+$$(`.choice[data-field="${b.dataset.field}"]`).forEach(x=>x.classList.toggle("selected",x===b));$("#wizardError").hidden=true;}));
 function val(name){const el=document.querySelector(`[name="${name}"]`);return el?el.value.trim():"";}
 function valid(){if(step===1&&!state.tipo)return error("Escolha Site ou App."),false;
 if(step===2&&!state.objetivo)return error("Escolha o que precisa de nós."),false;
