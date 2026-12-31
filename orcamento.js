@@ -31,3 +31,5 @@ $("#btnCopy").addEventListener("click",async()=>{await navigator.clipboard.write
 const pacote=params.get("pacote");if(pacote){const sel=document.querySelector('[name="pacote"]');
 [...sel.options].forEach(o=>{if(o.text.toLowerCase().includes(pacote.toLowerCase()))sel.value=o.text;});}
 showStep();
+
+$$("#wizard input,#wizard select,#wizard textarea").forEach(el=>el.addEventListener("input",()=>{if(step===total)renderSummary();}));
