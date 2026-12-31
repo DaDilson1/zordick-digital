@@ -2,7 +2,7 @@
 const state={tipo:"",objetivo:""};let step=1;const total=5;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const params=new URLSearchParams(location.search);
-function show(){$$(".wizard-step").forEach(el=>el.hidden=+el.dataset.step!==step);
+function showStep(){$$(".wizard-step").forEach(el=>el.hidden=+el.dataset.step!==step);
 $("#wizardBar").style.width=(step/total*100)+"%";$("#wizardLabel").textContent=`Passo ${step} de ${total}`;
 $("#btnBack").hidden=step===1;$("#btnNext").hidden=step===total;$("#btnSend").hidden=step!==total;$("#btnCopy").hidden=step!==total;
 $("#wizardError").hidden=true;if(step===total)renderSummary();window.scrollTo({top:0,behavior:"smooth"});}
@@ -15,8 +15,8 @@ if(step===2&&!state.objetivo)return error("Escolha o que precisa de nós."),fals
 if(step===3&&!val("negocio"))return error("Indique o nome do negócio."),false;
 if(step===5&&(!val("nome")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("email"))))return error("Indique o seu nome e um email válido."),false;
 return true;}
-$("#btnNext").addEventListener("click",()=>{if(valid()&&step<total){step++;show();}});
-$("#btnBack").addEventListener("click",()=>{if(step>1){step--;show();}});
+$("#btnNext").addEventListener("click",()=>{if(valid()&&step<total){step++;showStep();}});
+$("#btnBack").addEventListener("click",()=>{if(step>1){step--;showStep();}});
 function summaryText(){const extras=$$('input[name="extras"]:checked').map(x=>x.value).join(", ")||"—";
 return ["Pedido de orçamento — Zordick Digital",`Tipo: ${state.tipo}`,`Objetivo: ${state.objetivo}`,
 `Negócio: ${val("negocio")}`,`Ramo: ${val("ramo")||"—"}`,`Localidade: ${val("localidade")||"—"}`,
@@ -30,4 +30,4 @@ location.href=`mailto:geral@zordickdigital.pt?subject=${subject}&body=${encodeUR
 $("#btnCopy").addEventListener("click",async()=>{await navigator.clipboard.writeText(summaryText());$("#btnCopy").textContent="Resumo copiado";});
 const pacote=params.get("pacote");if(pacote){const sel=document.querySelector('[name="pacote"]');
 [...sel.options].forEach(o=>{if(o.text.toLowerCase().includes(pacote.toLowerCase()))sel.value=o.text;});}
-show();
+showStep();
