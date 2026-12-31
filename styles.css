@@ -56,3 +56,5 @@ h1{font-size:clamp(38px,5.2vw,66px);line-height:1.04;margin:16px 0}h1 span{color
 .summary pre{white-space:pre-wrap;font:inherit}
 .wizard-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .wizard-error{color:#ff8a8a;font-weight:600}
+
+[hidden]{display:none!important}
